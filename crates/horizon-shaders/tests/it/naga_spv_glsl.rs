@@ -74,12 +74,8 @@ fn shared_switch_body_falls_through_to_the_next_case() {
     );
     let mut code = instructions(&words);
     let (_, switch) = code.find(|(op, _)| *op == Op::Switch).unwrap();
-    let target = |value| {
-        switch[2..]
-            .chunks_exact(2)
-            .find(|pair| pair[0] == value)
-            .unwrap()[1]
-    };
+    let (cases, _) = switch[2..].as_chunks::<2>();
+    let target = |value| cases.iter().find(|pair| pair[0] == value).unwrap()[1];
     let shared = target(0);
     assert_eq!(shared, target(1));
     assert_ne!(shared, target(2));
