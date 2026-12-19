@@ -4249,6 +4249,7 @@ impl BlockContext<'_> {
                         array_index,
                         fun,
                         value,
+                        result.is_some(),
                         &mut block,
                     )?;
                     if let Some(result) = result {
