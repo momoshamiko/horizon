@@ -121,6 +121,8 @@ including `int` for 1D and `int3` for 3D textures instead of always using `int2`
 The SPIR-V backend leaves out the counter and exit it adds to every loop (`force_loop_bounding`) where
 `back/bounded_loop.rs`, a module of Horizon's, proves that the loop ends by itself: a local integer
 counter that only the loop's own step changes, compared with a bound it cannot wrap past.
+It preserves unordered float inequality and switch fall-through past shared case labels. GLSL
+image atomics carry the previous texel value through the IR so writers can use the atomic result.
 
 ## DirectX Shader Compiler
 

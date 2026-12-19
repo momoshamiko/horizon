@@ -3515,6 +3515,7 @@ dependencies = [
  "horizon-core",
  "naga",
  "png",
+ "spirv",
  "zip",
 ]
 

@@ -1349,7 +1349,7 @@ impl BlockContext<'_> {
         fun: crate::AtomicFunction,
         value: Handle<crate::Expression>,
         block: &mut Block,
-    ) -> Result<(), Error> {
+    ) -> Result<Word, Error> {
         let image_id = match self.ir_function.originating_global(image) {
             Some(handle) => self.writer.global_variables[handle].var_id,
             _ => return Err(Error::Validation("Unexpected image type")),
@@ -1413,6 +1413,6 @@ impl BlockContext<'_> {
             value_id,
         ));
 
-        Ok(())
+        Ok(id)
     }
 }
